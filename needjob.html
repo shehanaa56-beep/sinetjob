@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SINET Job Registration</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+        :root {
+            --lavender-1: #f7f4ff;
+            --lavender-2: #efe9ff;
+            --lavender-3: #e3d8ff;
+            --purple-1: #7c3aed;
+            --purple-2: #5b21b6;
+            --text-dark: #1f1b2e;
+            --text-light: #6b6680;
+            --white: #ffffff;
+            --border: rgba(124, 58, 237, 0.15);
+            --shadow: 0 10px 35px rgba(124, 58, 237, 0.18);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top left, var(--lavender-3), transparent 60%),
+                radial-gradient(circle at bottom right, #ffe6ff, transparent 60%),
+                var(--lavender-1);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 18px;
+        }
+
+        /* Top Header */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 18px 22px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(14px);
+            box-shadow: var(--shadow);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--purple-2);
+        }
+
+        .brand i {
+            background: linear-gradient(135deg, var(--purple-1), #ff4fd8);
+            color: white;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            background: rgba(124, 58, 237, 0.08);
+            border: 1px solid var(--border);
+            color: var(--purple-2);
+            font-weight: 600;
+        }
+
+        .chip i {
+            color: var(--purple-1);
+        }
+
+        /* Hero Card */
+        .hero {
+            margin-top: 22px;
+            border-radius: 26px;
+            padding: 30px 22px;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.18), rgba(255, 79, 216, 0.12)),
+                rgba(255, 255, 255, 0.65);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(14px);
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 28px;
+            line-height: 1.2;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .hero p {
+            font-size: 14px;
+            color: var(--text-light);
+            max-width: 520px;
+        }
+
+        .hero-right {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .hero-badge {
+            padding: 14px 18px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid var(--border);
+            min-width: 230px;
+            text-align: left;
+        }
+
+        .hero-badge small {
+            color: var(--text-light);
+            font-size: 12px;
+        }
+
+        .hero-badge h3 {
+            font-size: 14px;
+            margin-top: 6px;
+            color: var(--purple-2);
+        }
+
+        /* Main Layout */
+        .layout {
+            margin-top: 25px;
+            display: grid;
+            grid-template-columns: 1.6fr 0.7fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        /* Form Card */
+        .card {
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(16px);
+            padding: 26px;
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .card-title i {
+            width: 38px;
+            height: 38px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--purple-1), #ff4fd8);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-title h2 {
+            font-size: 18px;
+        }
+
+        .note {
+            background: rgba(124, 58, 237, 0.08);
+            border: 1px dashed rgba(124, 58, 237, 0.3);
+            padding: 14px 16px;
+            border-radius: 16px;
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 18px;
+        }
+
+        .note b {
+            color: var(--purple-2);
+        }
+
+        .grid-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .field label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(124, 58, 237, 0.18);
+            background: rgba(255, 255, 255, 0.85);
+            outline: none;
+            font-size: 14px;
+            transition: 0.2s ease;
+        }
+
+        .input:focus {
+            border-color: var(--purple-1);
+            box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
+        }
+
+        .full {
+            grid-column: span 2;
+        }
+
+        textarea.input {
+            min-height: 95px;
+            resize: vertical;
+        }
+
+        .btn-row {
+            margin-top: 18px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            cursor: pointer;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--purple-1), #ff4fd8);
+            color: white;
+            box-shadow: 0 12px 22px rgba(124, 58, 237, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            color: var(--purple-2);
+        }
+
+        .btn-outline:hover {
+            background: rgba(124, 58, 237, 0.08);
+        }
+
+        /* Right Side Info Card */
+        .side-card h3 {
+            font-size: 15px;
+            margin-bottom: 10px;
+            color: var(--purple-2);
+        }
+
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            padding: 12px;
+            border-radius: 16px;
+            border: 1px solid rgba(124, 58, 237, 0.14);
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        .info-item i {
+            margin-top: 2px;
+            color: var(--purple-1);
+        }
+
+        .info-item p {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        .info-item p b {
+            color: var(--text-dark);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-right {
+                justify-content: flex-start;
+            }
+
+            .layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .grid-form {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: span 1;
+            }
+
+            .btn-row {
+                justify-content: stretch;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        .hero-right{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.needjob-hero-img{
+  width: 100%;
+  max-width: 330px;
+  border-radius: 18px;
+  border: 1px solid rgba(124, 58, 237, 0.22);
+  background: rgba(255,255,255,0.55);
+  padding: 10px;
+  box-shadow: 0 16px 30px rgba(124, 58, 237, 0.18);
+}
+
+    </style>
+</head>
+
+<body>
+    <div class="page">
+
+        <!-- Top Bar -->
+        <div class="topbar">
+            <div class="brand">
+                <i class="fa-solid fa-briefcase"></i> SINET Placement Cell
+            </div>
+
+            <div class="top-actions">
+                <div class="chip"><i class="fa-solid fa-star"></i> Free for SINET Students</div>
+                <div class="chip"><i class="fa-solid fa-bell"></i> Job Alerts</div>
+            </div>
+        </div>
+
+    <!-- Hero -->
+<div class="hero">
+  <div>
+    <h1>Apply for Your Dream Job with SINET</h1>
+    <p>
+      Fill the registration form and send your latest CV to our Job Cell.
+      You will receive job alerts & interview updates based on your course & skills.
+    </p>
+  </div>
+
+  <div class="hero-right">
+    <!-- Image -->
+    <img src="images/jb.JPG" alt="SINET Job Placement" class="needjob-hero-img" />
+  </div>
+</div>
+        <!-- Main Layout -->
+        <div class="layout">
+
+            <!-- Form -->
+            <div class="card">
+                <div class="card-title">
+                    <i class="fa-solid fa-user-pen"></i>
+                    <h2>Placement Registration</h2>
+                </div>
+
+                <div class="note">
+                    After submitting, please email your CV with Subject:
+                    <b>SID - Course - Name</b>
+                </div>
+
+                <form class="grid-form">
+
+                    <div class="field">
+                        <label>Full Name</label>
+                        <input class="input" type="text" placeholder="Enter your name" />
+                    </div>
+
+                    <div class="field">
+                        <label>SINET Student ID (SID)</label>
+                        <input class="input" type="text" placeholder="Enter your SID" />
+                    </div>
+
+                    <div class="field">
+                        <label>Course</label>
+                        <input class="input" type="text" placeholder="Eg: Python Full Stack" />
+                    </div>
+
+                    <div class="field">
+                        <label>Qualification</label>
+                        <input class="input" type="text" placeholder="Eg: BCA / Plus Two / Diploma" />
+                    </div>
+
+                    <div class="field">
+                        <label>Mobile</label>
+                        <input class="input" type="tel" placeholder="Mobile number" />
+                    </div>
+
+                    <div class="field">
+                        <label>WhatsApp</label>
+                        <input class="input" type="tel" placeholder="WhatsApp number" />
+                    </div>
+
+                    <div class="field">
+                        <label>Place / City</label>
+                        <input class="input" type="text" placeholder="Eg: Perinthalmanna" />
+                    </div>
+
+                    <div class="field">
+                        <label>Job Post (Preferred)</label>
+                        <input class="input" type="text" placeholder="Eg: Developer / Accountant / Support" />
+                    </div>
+
+                    <div class="field full">
+                        <label>Address</label>
+                        <textarea class="input" placeholder="Enter full address"></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label>Work Preference</label>
+                        <select class="input">
+                            <option>Anywhere</option>
+                            <option>Remote</option>
+                            <option>In-Office</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Preferred Job City (Optional)</label>
+                        <input class="input" type="text" placeholder="Eg: Kochi / Calicut / Bangalore" />
+                    </div>
+
+                    <div class="field full">
+                        <label>Age & Date of Birth</label>
+                        <input class="input" type="text" placeholder="Eg: 22, 12/02/2003" />
+                    </div>
+
+                </form>
+
+                <div class="btn-row">
+                    <button class="btn btn-outline" type="reset">
+                        <i class="fa-solid fa-rotate-left"></i> Reset
+                    </button>
+
+                    <button class="btn btn-primary" type="button">
+                        <i class="fa-solid fa-paper-plane"></i> Submit Registration
+                    </button>
+                </div>
+            </div>
+
+            <!-- Side Info -->
+            <div class="card side-card">
+                <h3>Quick Info</h3>
+                <div class="info-list">
+                    <div class="info-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <p><b>CV Email:</b><br> sinetjobcell@gmail.com</p>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <p><b>Eligibility:</b><br> SINET Current / Old Students</p>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fa-solid fa-bell"></i>
+                        <p><b>Updates:</b><br> Job Alerts + Interview Calls</p>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fa-solid fa-heart"></i>
+                        <p><b>Service:</b><br> 100% Free for Students</p>
+                    </div>
+                     <!-- Badge -->
+    <div class="hero-badge">
+      <small>Send CV to:</small>
+      <h3>sinetjobcell@gmail.com</h3>
+    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</body>
+
+</html>
