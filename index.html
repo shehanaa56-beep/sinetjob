@@ -467,6 +467,112 @@
             .welcome-section .job-list {
                 font-size: 13px;
             }
+
+            .nav-list {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-link {
+                min-width: auto;
+                width: 100%;
+            }
+
+            .portals-grid {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .portal-tag {
+                font-size: 11px;
+                padding: 6px 12px;
+            }
+
+            .faq-header h4 {
+                font-size: 13px;
+            }
+
+            .faq-content {
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 20px 10px;
+            }
+
+            .container {
+                max-width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero .big-heading {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .stats-cards {
+                gap: 20px;
+            }
+
+            .stat-card {
+                min-width: auto;
+            }
+
+            .support-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .team-options {
+                grid-template-columns: 1fr;
+            }
+
+            .cv-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cv-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .alerts-section {
+                padding: 40px 20px;
+            }
+
+            .pill-cards {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .pill-card {
+                width: 100%;
+                max-width: 250px;
+            }
         }
     </style>
     <style>
@@ -897,121 +1003,7 @@
     </section>
 
     <div class="container">
-
-        <!-- Registration Section -->
-        <div class="card" id="sinet-job-placement">
-            <div class="icon-header">
-                <div class="icon-circle"><i class="fa-solid fa-user-plus"></i></div>
-            </div>
-            <h1 class="section-title">Placement Registration</h1>
-            <p class="subtitle">Register to get Placement notifications</p>
-
-            <div class="alert-info">
-                Please Sent your latest CV with following details to <strong>SINET JOB CELL
-                    (sinetjobcell@gmail.com)</strong>:
-            </div>
-
-            <form class="grid-form">
-                <div class="form-group">
-                    <label>Name</label>
-                    <input type="text" placeholder="Enter your name">
-                </div>
-                <div class="form-group">
-                    <label>SID</label>
-                    <input type="text" placeholder="Enter your SID">
-                </div>
-                <div class="form-group">
-                    <label>Sinet Course</label>
-                    <input type="text" placeholder="Enter your course">
-                </div>
-                <div class="form-group">
-                    <label>Educational Qualification</label>
-                    <input type="text" placeholder="Enter your qualification">
-                </div>
-
-                <div class="form-group three-cols">
-                    <div class="form-group">
-                        <label>Mobile</label>
-                        <input type="tel" placeholder="Mobile number">
-                    </div>
-                    <div class="form-group">
-                        <label>Whatsapp</label>
-                        <input type="tel" placeholder="WhatsApp number">
-                    </div>
-                    <div class="form-group">
-                        <label>Residence Tele</label>
-                        <input type="tel" placeholder="Residence telephone">
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label>Place / City</label>
-                    <input type="text" placeholder="Enter your city">
-                </div>
-                <div class="form-group">
-                    <label>Job Post</label>
-                    <input type="text" placeholder="Desired job post">
-                </div>
-
-                <div class="form-group full-width">
-                    <label>Address</label>
-                    <textarea placeholder="Enter your full address"></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label>Work Place</label>
-                    <select>
-                        <option>Any Where</option>
-                        <option>Remote</option>
-                        <option>In-Office</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Job City preference (If any)</label>
-                    <input type="text" placeholder="Preferred city">
-                </div>
-
-                <div class="form-group full-width">
-                    <label>Age and Date of Birth</label>
-                    <input type="text" placeholder="e.g., 25, 01/01/2000">
-                </div>
-            </form>
-
-            <div class="submit-container">
-                <button class="btn-submit">
-                    <i class="fa-solid fa-paper-plane"></i> Submit Registration
-                </button>
-            </div>
-
-            <div class="form-footer">
-                <p><i class="fa-regular fa-envelope"></i> email the CV with Subject: SID, Course, Your Name to: <a
-                        href="mailto:sinetjobcell@gmail.com">sinetjobcell@gmail.com</a></p>
-                <p style="font-style: italic; margin-top: 10px;">This service is free for our students.</p>
-            </div>
-        </div>
-
-        <!-- Job Training Section -->
-        <div class="card training-section" id="urgent-hiring">
-            <div class="icon-header">
-                <div class="icon-circle"><i class="fa-solid fa-user-graduate"></i></div>
-            </div>
-            <h2 class="section-title">NEED JOB TRAINING?</h2>
-            <p class="subtitle">Now time to prepare for Job training..</p>
-
-            <ul class="training-list">
-                <li><i class="fa-regular fa-circle-check"></i> Prepare for an excellent job</li>
-                <li><i class="fa-regular fa-circle-check"></i> Attend job training at Sinet</li>
-                <li><i class="fa-regular fa-circle-check"></i> Meet our Job Coach!</li>
-            </ul>
-
-            <p style="font-size: 14px; margin-top: 20px;">Whatsapp your Name, SID and Qualifications by clicking here!
-            </p>
-            <a href="#" class="whatsapp-btn">
-                <i class="fa-brands fa-whatsapp"></i> Contact via WhatsApp
-            </a>
-            <p class="subtitle" style="margin-top: 10px; font-style: italic;">This service is free for our students.</p>
-        </div>
-
+        
         <!-- Foreign Job Portals -->
         <div class="card" id="our-employed-students">
             <div class="icon-header">
